@@ -22,6 +22,7 @@ const SCREEN_LABEL: Record<string, string> = {
   "parkinsons-voice-ai": "External validation figure",
   freezeguard: "In progress · no results yet",
   stockpilot: "Recorded demo · simulated market",
+  stockquest: "Live demo · generated prices",
   "ai-stock-research-lab": "No screenshots yet",
   "dynasty-ai": "Sample family data",
   anchor: "No screenshots yet",

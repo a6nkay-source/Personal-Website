@@ -60,6 +60,6 @@ export const departments: Department[] = [
     photos: [photos.innovationOffice],
     intro:
       "Not everything here is medical. These are apps and games built for competitions, for fun and with friends: some on my own, several with Connor Sawaya.",
-    projects: ["stockpilot", "ai-stock-research-lab", "dynasty-ai", "anchor", "questar", "ride2rider", "neon-escape"],
+    projects: ["stockpilot", "stockquest", "ai-stock-research-lab", "dynasty-ai", "anchor", "questar", "ride2rider", "neon-escape"],
   },
 ];

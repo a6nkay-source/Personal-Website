@@ -314,6 +314,33 @@ export const projects: Project[] = [
     accent: "#5BC79A",
   },
   {
+    slug: "stockquest",
+    name: "StockQuest",
+    category: "Financial literacy · Web app",
+    tagline: "Learn stocks, then practise with pretend money.",
+    summary:
+      "The first version of the stock-learning idea that became StockPilot: short interactive lessons, quizzes with hearts and XP, and a practice trading simulator with sample stocks and simulated market events.",
+    problem:
+      "Learning about investing shouldn't require real money or a brokerage account. StockQuest is a kid-friendly place to try it with no account and nothing at stake.",
+    approach: [
+      "5 learning modules with 17 lessons, from stock basics to advanced trading.",
+      "Interactive quizzes with instant feedback, hearts, XP, levels, streaks and 15 badges.",
+      "A trading simulator with 10 sample stocks, generated prices and sample market events.",
+      "A parent dashboard preview with progress export.",
+    ],
+    tech: ["React", "Vite", "Tailwind", "Zustand", "Recharts", "Express"],
+    role: "Team member · with Connor Sawaya",
+    contributions: ["Team project with Connor Sawaya; the code is in Connor's StockQuest repository."],
+    domains: ["ai"],
+    images: [shot("stockquest-home.jpg", "StockQuest's start screen: Learn stocks. Practice with pretend money.", 1440, 900)],
+    links: [
+      { label: "Live demo", href: "https://connorsawaya.github.io/StockQuest/" },
+      { label: "Source on GitHub", href: "https://github.com/ConnorSawaya/StockQuest" },
+    ],
+    note: "A learning demo, not a brokerage: prices are generated and nothing is real money. Not financial advice.",
+    accent: "#F08A3C",
+  },
+  {
     slug: "ai-stock-research-lab",
     name: "AI Stock Research Lab",
     category: "Finance · Machine learning",

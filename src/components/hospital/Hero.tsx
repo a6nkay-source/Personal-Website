@@ -50,7 +50,7 @@ export function Hero() {
               animate={state}
               className="label text-white/70"
             >
-              Student researcher &amp; engineer · {site.location}
+              Student researcher, UC Santa Cruz · {site.location}
             </motion.p>
             <motion.h1
               id="hero-title"

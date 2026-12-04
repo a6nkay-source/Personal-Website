@@ -26,6 +26,8 @@ Production build: `npm run build && npm start`.
 | Doctor walking (scroll-scrubbed video) | `src/components/hospital/WalkScene.tsx` |
 | ICU scene (doctor at the glass → simulated monitor) | `src/components/hospital/IcuScene.tsx` |
 | Simulated bedside monitor (canvas) | `src/components/hospital/PatientMonitor.tsx` |
+| MED BOT chat assistant (answers and matching) | `src/content/medbot.ts` |
+| MED BOT chat window | `src/components/MedBot.tsx` |
 | Department scenes and desk workstations | `src/components/hospital/DepartmentScene.tsx`, `Workstation.tsx` |
 
 ## Images
@@ -44,6 +46,8 @@ Production build: `npm run build && npm start`.
 - USCAPES.ai: tech stack, images and milestones in `src/content/projects.ts` (`pending`).
 
 ## Notes
+
+- MED BOT answers in the browser from the site's own content: no AI model, no API key, nothing sent anywhere. Add a topic by adding an entry to `topics` in `src/content/medbot.ts`; projects are picked up automatically. It declines personal health questions.
 
 - The intro plays once per browser tab. To see it again, open the site in a new tab, or run `sessionStorage.clear()` in the console and reload. Links straight to a section (`/#about`) and project pages skip it; Skip intro and Escape leave at any time.
 

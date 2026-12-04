@@ -6,7 +6,7 @@
  */
 
 export const about = {
-  lead: "I'm a student at Bellarmine College Preparatory in California, and I want to become a physician and researcher.",
+  lead: "I'm a student at Bellarmine College Preparatory in California and a student researcher at UC Santa Cruz, and I want to become a physician and researcher.",
   paragraphs: [
     "What draws me in is the space where medicine meets technology: models that read medical images, wearables that track movement, tools that make care easier to reach. I'm interested in cancer research, neuroscience, robotics and engineering, and in how artificial intelligence can be built carefully enough to be trusted in a clinic.",
     "Most of my projects end up asking the same question: does this still work on the next patient, the next river, the next market? I'd rather report an honest result than an impressive one.",
@@ -101,6 +101,13 @@ export type Experience = {
 };
 
 export const experience: Experience[] = [
+  {
+    org: "UC Santa Cruz",
+    role: "Student researcher",
+    when: "Santa Cruz, CA",
+    kind: "Research",
+    body: "Student researcher at the University of California, Santa Cruz.",
+  },
   {
     org: "USCAPES.ai",
     role: "Co-founder & CTO",

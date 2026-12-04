@@ -9,7 +9,7 @@ export const site = {
   initials: "AK",
   title: "Anshuman Kumar · Medicine, Research & Engineering",
   description:
-    "Anshuman Kumar is a student at Bellarmine College Preparatory exploring the intersection of medicine, artificial intelligence and engineering.",
+    "Anshuman Kumar is a student at Bellarmine College Preparatory and a student researcher at UC Santa Cruz, exploring the intersection of medicine, artificial intelligence and engineering.",
   tagline: "Medicine. Engineering. Research.",
   intro: "Exploring how technology can improve healthcare and solve meaningful scientific problems.",
   location: "San Jose, California",
