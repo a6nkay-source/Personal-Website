@@ -1,3 +1,5 @@
+import { asset } from "@/lib/base";
+
 /**
  * Scene photography, credited in the footer. Most photos are from Unsplash under the
  * Unsplash License (free for commercial use, no attribution required). The two da Vinci
@@ -27,7 +29,7 @@ const p = (
   id: string,
   focus: [number, number] = [0.5, 0.5],
 ): ScenePhoto => ({
-  src: `/images/hospital/${file}`,
+  src: asset(`/images/hospital/${file}`),
   alt,
   width,
   height,
@@ -40,7 +42,7 @@ const p = (
 
 export const photos = {
   daVinciArms: {
-    src: "/images/hospital/da-vinci-arms.jpg",
+    src: asset("/images/hospital/da-vinci-arms.jpg"),
     alt: "A da Vinci surgical robot, its arms in sterile drapes, positioned over a draped patient under operating lights",
     width: 2400,
     height: 1600,
@@ -51,7 +53,7 @@ export const photos = {
     license: { name: "CC BY-SA 4.0", href: "https://creativecommons.org/licenses/by-sa/4.0/" },
   },
   daVinciConsole: {
-    src: "/images/hospital/da-vinci-console.jpg",
+    src: asset("/images/hospital/da-vinci-console.jpg"),
     alt: "A surgeon operating a da Vinci Xi from the surgeon console during a robot-assisted procedure",
     width: 2400,
     height: 1714,
@@ -77,9 +79,9 @@ export const photoCredits: ScenePhoto[] = Object.values(photos);
 
 /** Pexels video under the Pexels License (free to use, no attribution required); credited anyway. */
 export const walkVideo = {
-  large: "/video/doctor-walk-720.mp4",
-  small: "/video/doctor-walk-540.mp4",
-  poster: "/video/doctor-walk-poster.jpg",
+  large: asset("/video/doctor-walk-720.mp4"),
+  small: asset("/video/doctor-walk-540.mp4"),
+  poster: asset("/video/doctor-walk-poster.jpg"),
   alt: "A doctor in a white coat walking away from the camera down a hospital corridor",
   credit: "Pavel Danilyuk",
   href: "https://www.pexels.com/video/a-woman-walking-on-a-hallway-8381606/",

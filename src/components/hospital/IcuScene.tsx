@@ -6,6 +6,7 @@ import { photos } from "@/content/photos";
 import { PatientMonitor } from "./PatientMonitor";
 import { usePush, useScene } from "./PhotoLayer";
 
+import { asset } from "@/lib/base";
 /** Opacity that is 1 between a and b, with short fades at either end. */
 function useBetween(p: MotionValue<number>, a: number, b: number, fade = 0.04) {
   return useTransform(p, [a, a + fade, b - fade, b], [0, 1, 1, b >= 1 ? 1 : 0]);
@@ -129,7 +130,7 @@ export function IcuScene() {
           >
             <div className="absolute -bottom-[0.6svh] left-[-6%] h-[2.4svh] w-[112%] rounded-[50%] bg-black/35 blur-[7px]" />
             <Image
-              src="/images/hospital/doctor-at-glass.png"
+              src={asset("/images/hospital/doctor-at-glass.png")}
               alt=""
               fill
               sizes="(max-width: 768px) 40vw, 260px"

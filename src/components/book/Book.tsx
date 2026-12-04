@@ -362,7 +362,8 @@ export function Book() {
       const a = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
       if (!a || a.target === "_blank") return;
       const url = new URL(a.href, window.location.href);
-      if (url.origin !== window.location.origin || url.pathname !== window.location.pathname) return;
+      const trim = (p: string) => p.replace(/\/+$/, "");
+      if (url.origin !== window.location.origin || trim(url.pathname) !== trim(window.location.pathname)) return;
       const i = url.hash ? find(decodeURIComponent(url.hash.slice(1))) : 0;
       if (i < 0) return;
       e.preventDefault();

@@ -6,17 +6,18 @@ import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { useBookPage } from "@/components/book/bookStore";
 
+import { BASE } from "@/lib/base";
 const links = [
-  { href: "/#icu", label: "ICU" },
-  { href: "/#imaging", label: "Imaging" },
-  { href: "/#surgical", label: "Surgical" },
-  { href: "/#engineering", label: "Engineering" },
-  { href: "/#research", label: "Research" },
-  { href: "/#innovation", label: "Innovation" },
-  { href: "/#games", label: "Games" },
-  { href: "/#about", label: "About" },
-  { href: "/#contact", label: "Contact" },
-];
+  { id: "icu", label: "ICU" },
+  { id: "imaging", label: "Imaging" },
+  { id: "surgical", label: "Surgical" },
+  { id: "engineering", label: "Engineering" },
+  { id: "research", label: "Research" },
+  { id: "innovation", label: "Innovation" },
+  { id: "games", label: "Games" },
+  { id: "about", label: "About" },
+  { id: "contact", label: "Contact" },
+].map((l) => ({ ...l, href: `${BASE}/#${l.id}` }));
 
 export function Nav({ home = true }: { home?: boolean }) {
   const page = useBookPage();

@@ -53,3 +53,17 @@ Production build: `npm run build && npm start`.
 
 - The bedside monitor is generated in code and labelled as simulated. No real patient data appears anywhere.
 - Visitors who prefer reduced motion get crossfades without camera push-ins.
+
+## Deploying
+
+The site is a static export (`output: "export"` in `next.config.ts`). Every push to `main` runs
+`.github/workflows/deploy.yml`, which builds it with `NEXT_PUBLIC_BASE_PATH=/Personal-Website` and
+publishes `out/` to GitHub Pages at https://a6nkay-source.github.io/Personal-Website/.
+Paths to files in `public/` go through `asset()` in `src/lib/base.ts` so they pick up that prefix;
+`<Link>` adds it by itself.
+
+To build the Pages version locally:
+
+```bash
+NEXT_PUBLIC_BASE_PATH=/Personal-Website npm run build
+```

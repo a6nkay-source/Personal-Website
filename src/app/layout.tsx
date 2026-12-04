@@ -5,6 +5,7 @@ import { introBootScript } from "@/components/hospital/introBoot";
 import { MedBot } from "@/components/MedBot";
 import "./globals.css";
 
+import { asset } from "@/lib/base";
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
 const mono = JetBrains_Mono({ variable: "--font-mono", subsets: ["latin"], weight: ["400", "500"], display: "swap" });
 
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
     type: "website",
     title: site.title,
     description: site.description,
-    images: [{ url: "/images/portrait.jpg", width: 400, height: 400, alt: site.name }],
+    images: [{ url: asset("/images/portrait.jpg"), width: 400, height: 400, alt: site.name }],
   },
   twitter: { card: "summary", title: site.title, description: site.description },
 };

@@ -1,3 +1,5 @@
+import { asset } from "@/lib/base";
+
 /**
  * Project content. Facts come from the project READMEs and the GitHub profile.
  * Where details are not yet verified, `pending` lists what still needs adding
@@ -37,7 +39,7 @@ export type Project = {
 };
 
 const shot = (file: string, alt: string, width = 880, height = 560): ProjectImage => ({
-  src: `/images/projects/${file}`,
+  src: asset(`/images/projects/${file}`),
   alt,
   width,
   height,
@@ -306,7 +308,7 @@ export const projects: Project[] = [
     contributions: ["Team project with Connor Sawaya; the code is in Connor's Synthesis-hacks repository."],
     domains: ["ai"],
     images: [shot("stockpilot-demo.jpg", "StockPilot's practice market: a price chart and a buy-or-sell ticket", 1280, 720)],
-    video: { src: "/video/stockpilot-demo.mp4", poster: "/video/stockpilot-demo-poster.jpg", label: "Recorded demo · simulated market" },
+    video: { src: asset("/video/stockpilot-demo.mp4"), poster: asset("/video/stockpilot-demo-poster.jpg"), label: "Recorded demo · simulated market" },
     links: [
       { label: "Live demo", href: "https://connorsawaya.github.io/Synthesis-hacks/" },
       { label: "Source on GitHub", href: "https://github.com/ConnorSawaya/Synthesis-hacks" },

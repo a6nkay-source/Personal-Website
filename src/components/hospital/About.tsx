@@ -4,6 +4,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { about, experience, interests, recognition } from "@/content/profile";
 
+import { asset } from "@/lib/base";
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 function Rise({
@@ -37,7 +38,7 @@ export function About() {
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-28 sm:px-10 lg:grid-cols-[320px_1fr] lg:gap-20 lg:py-36">
         <Rise>
           <div className="relative aspect-square w-48 overflow-hidden rounded-[6px] bg-beige shadow-[0_24px_50px_-30px_rgba(0,0,0,0.45)] sm:w-60 lg:w-full">
-            <Image src="/images/portrait.jpg" alt="Anshuman Kumar" fill sizes="(max-width: 1024px) 240px, 320px" className="object-cover" />
+            <Image src={asset("/images/portrait.jpg")} alt="Anshuman Kumar" fill sizes="(max-width: 1024px) 240px, 320px" className="object-cover" />
           </div>
           {/* Staff-style ID card details */}
           <div className="mt-5 border-l-2 border-blue pl-4 text-[13.5px] leading-relaxed">
