@@ -58,7 +58,8 @@ Production build: `npm run build && npm start`.
 
 The site is a static export (`output: "export"` in `next.config.ts`). Every push to `main` runs
 `.github/workflows/deploy.yml`, which builds it with `NEXT_PUBLIC_BASE_PATH=/Personal-Website` and
-publishes `out/` to GitHub Pages at https://a6nkay-source.github.io/Personal-Website/.
+pushes `out/` to the `gh-pages` branch. GitHub Pages serves that branch (Settings → Pages → Deploy from a
+branch → `gh-pages`, `/ (root)`) at https://a6nkay-source.github.io/Personal-Website/.
 Paths to files in `public/` go through `asset()` in `src/lib/base.ts` so they pick up that prefix;
 `<Link>` adds it by itself.
 
