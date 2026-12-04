@@ -11,6 +11,7 @@ const links = [
   { href: "/#surgical", label: "Surgical" },
   { href: "/#engineering", label: "Engineering" },
   { href: "/#research", label: "Research" },
+  { href: "/#innovation", label: "Innovation" },
   { href: "/#about", label: "About" },
   { href: "/#contact", label: "Contact" },
 ];
@@ -36,8 +37,8 @@ export function Nav({ home = true }: { home?: boolean }) {
     >
       <nav aria-label="Main" className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-10">
         <Link href="/" className="flex items-baseline gap-3" aria-label="Anshuman Kumar, home">
-          <span className="text-[15px] font-semibold tracking-[0.06em]">ANSHUMAN KUMAR</span>
-          <span className={`hidden text-[12.5px] lg:inline ${solid ? "text-muted" : "text-white/65"}`}>Medicine · Engineering · Research</span>
+          <span className="whitespace-nowrap text-[15px] font-semibold tracking-[0.06em]">ANSHUMAN KUMAR</span>
+          <span className={`hidden whitespace-nowrap text-[12.5px] xl:inline ${solid ? "text-muted" : "text-white/65"}`}>Medicine · Engineering · Research</span>
         </Link>
 
         <ul className="hidden items-center gap-1 md:flex">

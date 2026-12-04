@@ -3,7 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { Project } from "@/content/projects";
 import { useCanvasLoop } from "@/components/ui/useCanvasLoop";
@@ -20,10 +20,18 @@ const SCREEN_LABEL: Record<string, string> = {
   "biopathway-mapper": "Live database records",
   sightsense: "Hackathon build",
   "parkinsons-voice-ai": "External validation figure",
+  freezeguard: "In progress · no results yet",
+  stockpilot: "Recorded demo · simulated market",
+  "ai-stock-research-lab": "No screenshots yet",
+  "dynasty-ai": "Sample family data",
+  anchor: "No screenshots yet",
+  questar: "Live demo · static build",
+  ride2rider: "Demo data · simulated drivers",
+  "neon-escape": "No screenshots yet",
 };
 
 export function githubLink(p: Project) {
-  return p.links.find((l) => /github\.com\/(a6nkay-source|ConnorSawaya)\//.test(l.href));
+  return p.links.find((l) => /github\.com\/(a6nkay-source|ConnorSawaya|virajrungta)\//.test(l.href));
 }
 
 function Slides({ project }: { project: Project }) {
@@ -126,13 +134,60 @@ function SignalChain() {
   );
 }
 
+/** A recorded demo on the monitor: muted, looping, and only playing while on screen. */
+function DemoVideo({ video, alt }: { video: NonNullable<Project["video"]>; alt: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause()), { threshold: 0.3 });
+    io.observe(v);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <video
+      ref={ref}
+      src={video.src}
+      poster={video.poster}
+      muted
+      loop
+      playsInline
+      preload="none"
+      aria-label={alt}
+      className="absolute inset-0 size-full object-cover object-left-top"
+    />
+  );
+}
+
+/** No screenshots yet: a plain title screen in the project's accent colour. */
+function TitleScreen({ project }: { project: Project }) {
+  return (
+    <div className="absolute inset-0 flex flex-col justify-center bg-[#0f1318] px-[8%]" aria-hidden>
+      <div className="absolute inset-0 opacity-30" style={{ background: `radial-gradient(80% 90% at 85% 15%, ${project.accent}, transparent 60%)` }} />
+      <p className="relative font-mono text-[clamp(9px,1.1vw,12px)] uppercase tracking-[0.18em]" style={{ color: project.accent }}>
+        {project.category}
+      </p>
+      <p className="relative mt-2 text-[clamp(22px,3.4vw,44px)] font-semibold leading-none tracking-[-0.03em] text-white">{project.name}</p>
+      <p className="relative mt-3 max-w-[80%] text-[clamp(11px,1.3vw,15px)] leading-snug text-white/65">{project.tagline}</p>
+    </div>
+  );
+}
+
 /** A desk monitor: matte bezel, stand, and a screen showing the project. */
 function Monitor({ project }: { project: Project }) {
   return (
     <div className="relative">
       <div className="bezel rounded-[14px] p-[1.4%] pb-[2.4%]">
         <div className="relative aspect-[16/10] overflow-hidden rounded-[4px] bg-black">
-          {project.images.length ? <Slides project={project} /> : <SignalChain />}
+          {project.video ? (
+            <DemoVideo video={project.video} alt={project.images[0]?.alt ?? project.name} />
+          ) : project.images.length ? (
+            <Slides project={project} />
+          ) : project.slug === "uscapes-ai" ? (
+            <SignalChain />
+          ) : (
+            <TitleScreen project={project} />
+          )}
           <div aria-hidden className="screen-glare pointer-events-none absolute inset-0" />
           <span className="pointer-events-none absolute bottom-2.5 left-3 rounded bg-black/55 px-2 py-0.5 text-[10.5px] text-white/85 backdrop-blur-sm">
             {SCREEN_LABEL[project.slug]}

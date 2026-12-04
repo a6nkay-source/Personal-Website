@@ -90,7 +90,21 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
           </div>
         </header>
 
-        {cover ? (
+        {p.video ? (
+          <figure className="bezel mt-12 rounded-[14px] p-[1.2%]">
+            <video
+              src={p.video.src}
+              poster={p.video.poster}
+              controls
+              muted
+              playsInline
+              preload="metadata"
+              aria-label={cover?.alt ?? p.name}
+              className="block aspect-video w-full rounded-[4px] bg-black"
+            />
+            <figcaption className="px-1 pt-2 text-[12.5px] text-muted">{p.video.label}</figcaption>
+          </figure>
+        ) : cover ? (
           <figure className="bezel mt-12 rounded-[14px] p-[1.2%]">
             <div className="relative overflow-hidden rounded-[4px] bg-black" style={{ aspectRatio: `${cover.width}/${cover.height}` }}>
               <Image src={cover.src} alt={cover.alt} fill priority sizes="(max-width: 1024px) 100vw, 1000px" className={contain ? "bg-white object-contain" : "object-cover"} />

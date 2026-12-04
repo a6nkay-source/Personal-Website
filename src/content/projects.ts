@@ -30,6 +30,8 @@ export type Project = {
   note?: string;
   highlight?: string;
   pending?: string[];
+  /** A recorded demo, played muted on the desk monitor and with controls on the project page. */
+  video?: { src: string; poster: string; label: string };
   /** Accent used for the abstract cover when no screenshots exist. */
   accent: string;
 };
@@ -260,12 +262,213 @@ export const projects: Project[] = [
     highlight: "0.88 AUC",
     accent: "#8FB4FF",
   },
+  {
+    slug: "freezeguard",
+    name: "FreezeGuard",
+    category: "Neurology · Wearables",
+    tagline: "Predicting Parkinson's freezing of gait seconds before it starts.",
+    summary:
+      "A model meant to warn 2–5 seconds before a freezing-of-gait episode, from a single lower-back accelerometer on a belt, and small enough to run on the belt's microcontroller. Built entirely from public datasets; no human testing.",
+    problem:
+      "Freezing of gait, a sudden inability to step forward, is a common cause of falls in Parkinson's disease. A wearable that predicts it a few seconds early could give time for a cue that helps the person keep walking.",
+    approach: [
+      "Convert several public datasets to one common format: 64 Hz, units of g, sensor on the lower back.",
+      "Train and validate on the MJFF contest data (128 people with Parkinson's), split by person so no one appears in both training and test sets.",
+      "Test on datasets the model never saw: FoG-STAR (22 people) and Daphnet (10 people).",
+      "Compare a classic freeze-index baseline with a CNN of about 27,000 parameters, scored the way a device would be: sensitivity and false alarms per hour.",
+    ],
+    tech: ["Python", "Kaggle notebooks", "CNN"],
+    role: "Research partner · with Viraj Rungta",
+    contributions: ["Research project with Viraj Rungta; the code is in Viraj's FreezeGuard repository."],
+    domains: ["medicine", "ai", "engineering"],
+    images: [],
+    links: [{ label: "Source on GitHub", href: "https://github.com/virajrungta/FreezeGuard" }],
+    pending: ["Results"],
+    accent: "#8FB4FF",
+  },
+  {
+    slug: "stockpilot",
+    name: "StockPilot",
+    category: "Financial literacy · Web app",
+    tagline: "A gamified stock-trading tutor for kids.",
+    summary:
+      "Short lessons come first: pass a quiz to earn XP and practice cash and unlock the next module. Then students try simulated trades, read simple market news and watch their practice portfolio.",
+    problem:
+      "Kids can learn how the stock market works long before they ever invest real money. StockPilot teaches the vocabulary step by step, then lets them practise with simulated money.",
+    approach: [
+      "A curriculum of 5 modules and 17 lessons, with 15 badges to earn.",
+      "Each lesson ends in a quiz; passing it adds practice cash and unlocks what comes next.",
+      "A practice market with 10 stocks: price charts, a buy-and-sell ticket and a portfolio that tracks value over time. All prices are simulated.",
+      "A browser demo with no account: progress stays in the browser.",
+    ],
+    tech: ["React", "Vite", "Tailwind", "Express", "SQLite"],
+    role: "Team member · with Connor Sawaya",
+    contributions: ["Team project with Connor Sawaya; the code is in Connor's Synthesis-hacks repository."],
+    domains: ["ai"],
+    images: [shot("stockpilot-demo.jpg", "StockPilot's practice market: a price chart and a buy-or-sell ticket", 1280, 720)],
+    video: { src: "/video/stockpilot-demo.mp4", poster: "/video/stockpilot-demo-poster.jpg", label: "Recorded demo · simulated market" },
+    links: [
+      { label: "Live demo", href: "https://connorsawaya.github.io/Synthesis-hacks/" },
+      { label: "Source on GitHub", href: "https://github.com/ConnorSawaya/Synthesis-hacks" },
+    ],
+    accent: "#5BC79A",
+  },
+  {
+    slug: "ai-stock-research-lab",
+    name: "AI Stock Research Lab",
+    category: "Finance · Machine learning",
+    tagline: "An honest test of whether AI can pick stocks.",
+    summary:
+      "Built for a Wharton Global Youth investment project. Models scored 74 large-cap U.S. stocks over 1 to 12 months, and the app reports what they actually did: no skill at calling up or down, weak skill at ranking stocks against each other.",
+    problem:
+      "Stock-prediction projects can report impressive numbers that come from accidentally using future data. This project's rule: report what the models actually did, not what we hoped they would do.",
+    approach: [
+      "31 features from daily prices and SEC filings, using each filing only from the date it was filed so the model never sees the future.",
+      "Logistic regression, random forest and XGBoost, retrained every 12 months on earlier data only (walk-forward validation).",
+      "Predicted return ranges from quantile regression with a conformal correction: the 80% ranges contained the outcome 79% of the time.",
+      "A backtest with trading costs against the S&P 500 and an equal-weight portfolio. The model portfolio beat the S&P 500, but not simply holding every stock equally.",
+      "Automated tests check that no future price or filing leaks into a past prediction.",
+    ],
+    tech: ["Python", "XGBoost", "FastAPI", "React", "TypeScript"],
+    role: "Creator",
+    contributions: ["Built the data pipeline, models, backtest and web app."],
+    domains: ["ai"],
+    images: [],
+    links: [{ label: "Source on GitHub", href: "https://github.com/a6nkay-source/Stock-Prediction-Model" }],
+    note: "Not financial advice. A simulation for learning; past performance does not guarantee future results.",
+    highlight: "Wharton Global Youth project",
+    accent: "#7FB0D9",
+  },
+  {
+    slug: "dynasty-ai",
+    name: "Dynasty AI",
+    category: "AI · Family history",
+    tagline: "A family tree you build by talking to it.",
+    summary:
+      "Say who is related to whom and Dynasty AI places them on a live graph, works out cousins, in-laws and grandparents exactly, and remembers family stories. The graph starts empty and only ever holds people you add.",
+    problem:
+      "Family trees are usually built by filling in forms and dragging boxes. Dynasty AI lets you build and question one by speaking, while keeping the relationships exact rather than guessed.",
+    approach: [
+      "A deterministic relationship engine (lowest common ancestor) computes every relationship exactly; the language model never guesses one.",
+      "A voice assistant adds and edits people, records stories and answers questions like \"How am I related to Kavya?\".",
+      "A pan-and-zoom graph, a timeline, a family map, tasks and AI branch summaries.",
+      "Imports real trees from Geni or GEDCOM files.",
+    ],
+    tech: ["Next.js", "TypeScript", "Web Speech API", "NVIDIA-hosted Gemma"],
+    role: "Creator",
+    contributions: ["Designed and built the app, the relationship engine and the voice assistant."],
+    domains: ["ai"],
+    images: [
+      shot("dynasty-home.jpg", "Dynasty AI's landing page", 1440, 900),
+      shot("dynasty-graph.jpg", "A sample family graph across three generations", 1440, 900),
+    ],
+    links: [],
+    note: "The repository is private. The graph screenshot uses sample family data.",
+    accent: "#6E8BFF",
+  },
+  {
+    slug: "anchor",
+    name: "Anchor",
+    category: "Education · AI",
+    tagline: "A calm study workspace that notices when you are struggling.",
+    summary:
+      "Courses, assignments, notes, flashcards and a Socratic AI tutor in one place, plus opt-in wellness signals from posture, typing rhythm and a short voice check-in.",
+    problem:
+      "Students often keep studying long after focus and posture have slipped. Anchor combines a study workspace with gentle signals that suggest a break, while keeping the camera processing private.",
+    approach: [
+      "Posture, gaze and blink rate from the webcam with MediaPipe, processed in the browser: frames never leave the device.",
+      "Typing rhythm and a 30-second voice check-in feed a wellness score.",
+      "A study workspace: courses, a Kanban board for assignments, calendar, Markdown notes, flashcards and a Socratic AI tutor.",
+      "Camera and microphone are off by default, and every capability has its own privacy toggle.",
+    ],
+    tech: ["Next.js", "TypeScript", "MediaPipe", "Web Speech API", "NVIDIA-hosted Gemma"],
+    role: "Creator",
+    contributions: ["Designed and built the app."],
+    domains: ["ai"],
+    images: [],
+    links: [{ label: "Source on GitHub", href: "https://github.com/a6nkay-source/Anchor" }],
+    note: "A demo: courses, assignments, messages and the parent view use mock data.",
+    accent: "#9BB8C9",
+  },
+  {
+    slug: "questar",
+    name: "QuestAR",
+    category: "Education · Augmented reality",
+    tagline: "Trivia turned into an augmented-reality scavenger hunt.",
+    summary:
+      "Pick a topic and QuestAR generates trivia orbs, hides them around the room in AR, and guides you to each one with a radar. Walk up to an orb to answer its question.",
+    problem: "Studying is usually done sitting still. QuestAR makes review physical: you have to move through the room to find each question.",
+    approach: [
+      "WebXR immersive AR with floor detection and 3D objects anchored in the room.",
+      "AI topic generation, with built-in question banks when the AI is unavailable.",
+      "XP, streaks, levels, collections and a leaderboard, stored in PostgreSQL.",
+      "Mobile-first; AR needs an ARCore-capable Android phone, and the quiz still works without it.",
+    ],
+    tech: ["WebXR", "Three.js", "Vite", "Node.js", "PostgreSQL"],
+    role: "Team member · with Connor Sawaya",
+    contributions: ["Team project with Connor Sawaya; the code is in Connor's QuestAR repository."],
+    domains: ["ai", "engineering"],
+    images: [shot("questar-home.jpg", "QuestAR's start screen: build a study route from a topic", 1440, 900)],
+    links: [
+      { label: "Live demo", href: "https://connorsawaya.github.io/QuestAR/" },
+      { label: "Source on GitHub", href: "https://github.com/ConnorSawaya/QuestAR" },
+    ],
+    accent: "#B8D47A",
+  },
+  {
+    slug: "ride2rider",
+    name: "Ride2Rider",
+    category: "Community · Web app",
+    tagline: "Carpooling for trusted family groups.",
+    summary:
+      "An invite-only carpool coordinator for school families, sports teams and clubs. Parents approve passengers and drivers, and every ride has a timeline, a pickup checklist and a confirmation code.",
+    problem:
+      "Families arranging rides for school and practice juggle group chats and last-minute changes. Ride2Rider keeps coordination inside approved groups rather than anonymous ride hailing.",
+    approach: [
+      "A live map of rides, pickups and destinations (Leaflet and OpenStreetMap).",
+      "Create-a-ride flow, ride detail with timeline, trust card and confirmation code.",
+      "Groups, parent and driver approvals, notifications and settings.",
+      "Light and dark mode from one design system.",
+    ],
+    tech: ["React", "TypeScript", "Vite", "Leaflet"],
+    role: "Team member · with Connor Sawaya",
+    contributions: ["Team project with Connor Sawaya; the code is in Connor's Ride2Rider repository."],
+    domains: ["engineering"],
+    images: [
+      shot("ride2rider-home.jpg", "Ride2Rider's landing page with a ride board and map", 1440, 900),
+      shot("ride2rider-dashboard.jpg", "Ride2Rider's dashboard: today's rides, open seats and approvals", 1440, 900),
+    ],
+    links: [
+      { label: "Live demo", href: "https://connorsawaya.github.io/Ride2Rider/" },
+      { label: "Source on GitHub", href: "https://github.com/ConnorSawaya/Ride2Rider" },
+    ],
+    note: "A demo with mock data: families, rides and driver positions are simulated.",
+    accent: "#C9B9F0",
+  },
+  {
+    slug: "neon-escape",
+    name: "Neon Escape",
+    category: "Game · Python",
+    tagline: "A neon maze escape: outrun the enemies and collect coins to clear each level.",
+    summary:
+      "A top-down maze game in Pygame. Enemies hunt the player with A* pathfinding while the player collects coins to unlock the way through three levels.",
+    problem: "A first full game project: maze levels, enemies that chase intelligently, and enough polish to feel good to play.",
+    approach: [
+      "Levels drawn from text-file maps.",
+      "Enemies that chase the player using A* pathfinding.",
+      "Coins, collision detection, sound and a screen shake when a level starts.",
+      "Sprites from OpenGameArt and sounds from Pixabay, credited in the code.",
+    ],
+    tech: ["Python", "Pygame"],
+    role: "Creator",
+    contributions: ["Designed and programmed the game."],
+    domains: ["engineering"],
+    images: [],
+    links: [{ label: "Source on GitHub", href: "https://github.com/a6nkay-source/Neon-Escape" }],
+    accent: "#E58AC9",
+  },
 ];
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
 
-export const moreWork = [
-  { name: "AI Stock Research Lab", href: "https://github.com/a6nkay-source/Stock-Prediction-Model" },
-  { name: "Anchor", href: "https://github.com/a6nkay-source/Anchor" },
-  { name: "Neon Escape", href: "https://github.com/a6nkay-source/Neon-Escape" },
-];
+export const moreWork = [{ name: "Pixel art in Python", href: "https://github.com/a6nkay-source/pixel_art" }];

@@ -1,6 +1,6 @@
 # Anshuman Kumar — Medicine, Research & Engineering
 
-Opens with a short self-playing film on a da Vinci robot-assisted surgery (arms over the table → surgeon at the console) that ends on an **Enter website** button. The site itself is a scroll-driven walk through a hospital in daylight: the name screen → a doctor walking to the ICU (real footage, scrubbed by scroll) → ICU viewing window → medical imaging → surgical technology lab → biomedical engineering lab → research office. Each project sits on a desk monitor in the department it belongs to.
+Opens with a short self-playing film on a da Vinci robot-assisted surgery (arms over the table → surgeon at the console) that ends on an **Enter website** button. The site itself is a scroll-driven walk through a hospital in daylight: the name screen → a doctor walking to the ICU (real footage, scrubbed by scroll) → ICU viewing window → medical imaging → surgical technology lab → biomedical engineering lab → research office → innovation center (apps and games, several built with Connor Sawaya). Each project sits on a desk monitor in the department it belongs to.
 
 ## Run locally
 
@@ -34,7 +34,8 @@ Production build: `npm run build && npm start`.
 - The two da Vinci photos are from Wikimedia Commons: `da-vinci-arms.jpg` by Hospitalhoms (CC BY-SA 4.0, credit and licence link required, shown in the hero and footer) and `da-vinci-console.jpg` by U.S. Navy Medicine (public domain). da Vinci is a trademark of Intuitive Surgical; the site is not affiliated with Intuitive.
 - `public/video/doctor-walk-*.mp4` is a Pexels clip by Pavel Danilyuk (Pexels License), re-encoded with a keyframe every 6 frames so scroll scrubbing stays smooth. 720p for desktop, 540p for phones.
 - `doctor-at-glass.png` is the same doctor lifted out of one frame of that clip with macOS on-device subject masking, so the doctor who walks is the one standing at the ICU window.
-- Project screenshots are in `public/images/projects/`.
+- Project screenshots are in `public/images/projects/`. QuestAR and Ride2Rider were captured from their live demos; the Dynasty AI images come from its own repository (sample family data only).
+- `public/video/stockpilot-demo.mp4` is the StockPilot screen recording, cropped to remove the recorder's controls and re-encoded at 1280×720. Projects without screenshots show a plain title screen on their monitor.
 
 ## Placeholders to fill in
 

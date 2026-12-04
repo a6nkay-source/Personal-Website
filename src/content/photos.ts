@@ -68,6 +68,7 @@ export const photos = {
   labBench: p("lab-bench.jpg", "A bright laboratory bench with a microscope and instruments", 2200, 1466, "Trnava University", "_9xRHrMOjeg", [0.6, 0.6]),
   electronicsBench: p("electronics-bench.jpg", "An oscilloscope and bench power supply", 1237, 2200, "Alex Cioaba", "JJIRxQSN8DA", [0.5, 0.35]),
   hearingAid: p("hearing-aid.jpg", "A behind-the-ear hearing aid", 2200, 1333, "Mark Paton", "QpOxts03rps", [0.5, 0.5]),
+  innovationOffice: p("innovation-office.jpg", "A bright loft office with tall windows and long shared desks, seen from a mezzanine", 2200, 1650, "Ilya Chunin", "vublmWH471s", [0.4, 0.42]),
   researchOffice: p("research-office.jpg", "A quiet research office with a desk in daylight", 2200, 1466, "Point3D Commercial Imaging Ltd.", "wRBotCP7UxU", [0.5, 0.5]),
 } satisfies Record<string, ScenePhoto>;
 
