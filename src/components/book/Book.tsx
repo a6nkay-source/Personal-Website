@@ -1,8 +1,8 @@
 "use client";
 
 import { animate, motion, useMotionValue, useReducedMotion, useTransform, type MotionValue } from "framer-motion";
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { About, Experience } from "@/components/hospital/About";
 import { Contact } from "@/components/hospital/Contact";
 import { DepartmentScene } from "@/components/hospital/DepartmentScene";
@@ -22,11 +22,17 @@ type Page = {
   aliases?: string[];
   /** Chapter line shown in the page counter and announced to screen readers. */
   chapter: string;
+  /** Seconds autoplay stays on the page (on top of the time it takes to scroll it). */
+  dwell: number;
   content: ReactNode;
 };
 
 const FLIP_SECONDS = 1.05;
 const FLIP_EASE = [0.6, 0.02, 0.28, 1] as const;
+/** Autoplay: wait this long before scrolling a tall page, then scroll at this speed. */
+const SCROLL_AFTER = 2.5;
+const SCROLL_SPEED = 55; // px per second
+const AUTOPLAY_KEY = "bookAutoplay";
 
 /** One project on its own page, under its department's running head. */
 function ProjectPage({ dept, slug, k, n }: { dept: (typeof departments)[number]; slug: string; k: number; n: number }) {
@@ -51,17 +57,18 @@ function ProjectPage({ dept, slug, k, n }: { dept: (typeof departments)[number];
 
 function buildPages(): Page[] {
   const pages: Page[] = [
-    { id: "top", chapter: "Cover", content: <Hero /> },
-    { id: "walk", chapter: "01 · The corridor", content: <WalkScene /> },
-    { id: "icu", chapter: "02 · ICU viewing area", content: <IcuScene /> },
+    { id: "top", chapter: "Cover", dwell: 8, content: <Hero /> },
+    { id: "walk", chapter: "01 · The corridor", dwell: 12, content: <WalkScene /> },
+    { id: "icu", chapter: "02 · ICU viewing area", dwell: 22, content: <IcuScene /> },
   ];
   for (const d of departments) {
-    pages.push({ id: d.id, chapter: `${d.number} · ${d.title}`, content: <DepartmentScene dept={d} /> });
+    pages.push({ id: d.id, chapter: `${d.number} · ${d.title}`, dwell: 7 + 3 * d.photos.length, content: <DepartmentScene dept={d} /> });
     d.projects.forEach((slug, k) => {
       const name = projects.find((p) => p.slug === slug)?.name ?? slug;
       pages.push({
         id: slug,
         chapter: `${d.number} · ${name}`,
+        dwell: 10,
         content: <ProjectPage dept={d} slug={slug} k={k} n={d.projects.length} />,
       });
     });
@@ -70,6 +77,7 @@ function buildPages(): Page[] {
     {
       id: "about",
       chapter: "About me",
+      dwell: 10,
       content: (
         <div className="min-h-full bg-shell">
           <About />
@@ -80,6 +88,7 @@ function buildPages(): Page[] {
       id: "experience",
       aliases: ["recognition"],
       chapter: "Experience",
+      dwell: 8,
       content: (
         <div className="min-h-full bg-paper">
           <Experience />
@@ -89,6 +98,7 @@ function buildPages(): Page[] {
     {
       id: "contact",
       chapter: "Contact",
+      dwell: 10,
       content: (
         <div className="flex min-h-full flex-col justify-center bg-navy pb-16">
           <Contact />
@@ -98,6 +108,27 @@ function buildPages(): Page[] {
   );
   return pages;
 }
+
+/** Autoplay on or off, remembered for the tab. `null` means the visitor hasn't chosen. */
+const autoplayStore = {
+  get: (): string | null => {
+    try {
+      return sessionStorage.getItem(AUTOPLAY_KEY);
+    } catch {
+      return null;
+    }
+  },
+  set: (on: boolean) => {
+    try {
+      sessionStorage.setItem(AUTOPLAY_KEY, on ? "on" : "off");
+    } catch {}
+    window.dispatchEvent(new Event("book-autoplay"));
+  },
+  subscribe: (l: () => void) => {
+    window.addEventListener("book-autoplay", l);
+    return () => window.removeEventListener("book-autoplay", l);
+  },
+};
 
 type Role = "open" | "turning" | "under";
 
@@ -179,6 +210,22 @@ function Sheet({
   );
 }
 
+/** Stop / Play for autoplay, with a thin line showing time left on the page. */
+function AutoplayButton({ playing, onToggle, progress }: { playing: boolean; onToggle: () => void; progress: MotionValue<number> }) {
+  return (
+    <button
+      type="button"
+      onClick={onToggle}
+      aria-label={playing ? "Stop turning pages automatically" : "Turn pages automatically"}
+      className="relative flex h-9 items-center gap-1.5 overflow-hidden rounded-full px-3.5 text-[13px] font-medium transition hover:bg-white/15"
+    >
+      {playing ? <Pause size={15} fill="currentColor" /> : <Play size={15} fill="currentColor" />}
+      {playing ? "Stop" : "Play"}
+      {playing && <motion.span aria-hidden className="absolute inset-x-3 bottom-1 h-[2px] origin-left rounded-full bg-white/70" style={{ scaleX: progress }} />}
+    </button>
+  );
+}
+
 const editable = (t: EventTarget | null) =>
   t instanceof HTMLElement && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
 
@@ -229,6 +276,47 @@ export function Book() {
     [pages.length, reduce, angle, commit],
   );
   const step = useCallback((d: 1 | -1) => go(viewRef.current.index + d), [go]);
+
+  // Autoplay: the book reads itself, page after page, until the visitor presses Stop.
+  // It is on unless they stopped it (or prefer reduced motion and haven't started it).
+  const choice = useSyncExternalStore(autoplayStore.subscribe, autoplayStore.get, () => null);
+  const playing = choice === "on" || (choice === null && !reduce);
+  const autoProgress = useMotionValue(0);
+
+  useEffect(() => {
+    autoProgress.set(0);
+    if (!playing || !introDone || view.from !== null) return;
+    const page = pages[view.index];
+    const last = view.index === pages.length - 1;
+    let raf = 0;
+    let prev = performance.now();
+    let elapsed = 0;
+    let scrolled = 0; // seconds spent scrolling, added to the page's time
+    const tick = (now: number) => {
+      const dt = Math.min(0.5, (now - prev) / 1000); // a background tab pauses frames, so cap the catch-up
+      prev = now;
+      elapsed += dt;
+      const el = scrollers.current.get(view.index);
+      const room = el ? el.scrollHeight - el.clientHeight - el.scrollTop : 0;
+      if (el && elapsed > SCROLL_AFTER && room > 1) {
+        el.scrollTop += SCROLL_SPEED * dt;
+        scrolled += dt;
+      }
+      const total = page.dwell + scrolled + (room > 1 ? room / SCROLL_SPEED : 0);
+      autoProgress.set(Math.min(1, elapsed / total));
+      if (elapsed >= total && room <= 1) {
+        // Round again from the cover after the last page, until the visitor stops it.
+        if (last) go(0);
+        else step(1);
+        return;
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [playing, introDone, view.index, view.from, pages, step, go, autoProgress]);
+
+  const toggleAutoplay = () => autoplayStore.set(!playing);
 
   // Run the page turn.
   useEffect(() => {
@@ -475,6 +563,13 @@ export function Book() {
             >
               <ChevronRight size={18} />
             </button>
+            <span aria-hidden className="mx-0.5 h-6 w-px bg-white/20" />
+            <AutoplayButton playing={playing} onToggle={toggleAutoplay} progress={autoProgress} />
+          </div>
+
+          {/* On phones the Stop button sits bottom left, clear of MED BOT */}
+          <div className="fixed bottom-5 left-4 z-40 rounded-full bg-ink/55 p-1 text-white shadow-[0_10px_30px_-10px_rgba(0,0,0,0.6)] ring-1 ring-white/10 backdrop-blur-md md:hidden">
+            <AutoplayButton playing={playing} onToggle={toggleAutoplay} progress={autoProgress} />
           </div>
         </>
       )}
