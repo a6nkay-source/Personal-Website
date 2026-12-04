@@ -199,10 +199,13 @@ const topics: Entry[] = [
   {
     id: "robotics",
     ask: "Is he on a robotics team?",
-    keys: ["ftc", "robotics", "robot", "first", "tech", "challenge", "business", "sponsor", "fundraising"],
+    keys: ["ftc", "robotics", "robot", "first", "tech", "challenge", "business", "sponsor", "fundraising", "cad", "design", "designed", "23230", "23229"],
     reply: () => {
       const e = experience.find((x) => x.org.includes("FTC"))!;
-      return { text: `${e.role}, ${e.org}. ${e.body} ${list(e.points ?? [])}.` };
+      return {
+        text: `Yes. He is ${e.role} for ${e.org}: ${e.body.charAt(0).toLowerCase()}${e.body.slice(1)}\n${(e.points ?? []).map((p) => `• ${p}`).join("\n")}`,
+        links: [{ label: "Experience", href: "/#experience" }],
+      };
     },
   },
   {

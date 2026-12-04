@@ -76,7 +76,7 @@ export const interests: Interest[] = [
     id: "robotics",
     title: "Robotics & intelligent systems",
     short: "FTC robotics and autonomous systems",
-    body: "As Business Director of Bellarmine's FTC Robotics team I work alongside the engineers, and I build autonomous systems of my own, from a motorised guide cane to a voice-driven autopilot.",
+    body: "On Bellarmine's FTC Robotics program I'm Business Director and I do CAD: Team 23230's robot for 2026–2027 and Team 23229 in 2025–2026. I also build autonomous systems of my own, from a motorised guide cane to a voice-driven autopilot.",
     related: [
       { label: "SightSense", slug: "sightsense" },
       { label: "Drive Mumbai", slug: "drive-mumbai" },
@@ -118,11 +118,16 @@ export const experience: Experience[] = [
   },
   {
     org: "Bellarmine FTC Robotics",
-    role: "Business Director",
-    when: "Current",
+    role: "Business Director & CAD",
+    when: "2025–present",
     kind: "Leadership",
-    body: "Runs the business side of Bellarmine's FIRST Tech Challenge team.",
-    points: ["Sponsorship outreach and fundraising", "Working with the engineering team", "Competition preparation"],
+    body: "Runs the business side of Bellarmine's FIRST Tech Challenge program and does CAD for its robots.",
+    points: [
+      "CAD for Team 23230's robot, 2026–2027 season",
+      "CAD for Team 23229, 2025–2026 season",
+      "Sponsorship outreach and fundraising",
+      "Competition preparation",
+    ],
   },
   {
     org: "Sri Shankara Cancer Hospital and Research Centre",
@@ -188,9 +193,9 @@ export const recognition: Recognition[] = [
     href: "https://github.com/a6nkay-source/Stock-Prediction-Model",
   },
   {
-    title: "Business Director",
+    title: "Business Director & CAD",
     org: "Bellarmine FTC Robotics · FIRST Tech Challenge",
-    detail: "Sponsorship, fundraising and competition preparation for the school's FTC team.",
+    detail: "CAD for Team 23230 (2026–2027) and Team 23229 (2025–2026); sponsorship, fundraising and competition preparation.",
     verified: true,
   },
   // Not yet verified. Fill in the exact award and year, then set verified: true.
