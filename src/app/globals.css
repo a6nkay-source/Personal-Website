@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-abyss: #030814;
+  --color-navy: #071226;
+  --color-midnight: #0b1a33;
+  --color-panel: #0d1d3a;
+  --color-ink: #eef4ff;
+  --color-mist: #a9b8d0;
+  --color-fog: #6f809e;
+  --color-cyan: #5ce1ff;
+  --color-teal: #2dd4bf;
+  --color-silver: #c7d2e0;
+  --color-line: rgb(150 190 255 / 0.14);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  background: #030814;
+  scroll-behavior: smooth;
+}
+
+body {
+  color: #eef4ff;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgb(92 225 255 / 0.3);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid #5ce1ff;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Glass panel used for stations and workstations */
+.glass {
+  position: relative;
+  background: linear-gradient(160deg, rgb(16 34 66 / 0.72), rgb(6 15 32 / 0.78));
+  border: 1px solid rgb(150 200 255 / 0.14);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.06) inset,
+    0 30px 80px -30px rgb(0 0 0 / 0.8);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(120deg, rgb(92 225 255 / 0.12), transparent 30%, transparent 70%, rgb(45 212 191 / 0.08));
+  mask: linear-gradient(#000, #000) content-box, linear-gradient(#000, #000);
+  mask-composite: exclude;
+  padding: 1px;
+}
+
+.hud {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(rgb(120 170 255 / 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(120 170 255 / 0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.text-gradient {
+  background: linear-gradient(100deg, #ffffff 10%, #bfe9ff 45%, #5ce1ff 75%, #2dd4bf);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Screen overlays */
+@keyframes scan {
+  0% { transform: translateY(-10%); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(110%); opacity: 0; }
+}
+.scanline {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 22%;
+  background: linear-gradient(to bottom, transparent, rgb(92 225 255 / 0.18) 80%, rgb(92 225 255 / 0.6));
+  animation: scan 4.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+
+@keyframes dash {
+  to { stroke-dashoffset: -40; }
+}
+.flow {
+  stroke-dasharray: 4 6;
+  animation: dash 1.2s linear infinite;
+}
+
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.spin-slow { animation: spin-slow 18s linear infinite; transform-origin: center; transform-box: fill-box; }
+
+@keyframes pulse-soft { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+.pulse-soft { animation: pulse-soft 2.4s ease-in-out infinite; }
+
+@keyframes float-y { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+.float-y { animation: float-y 5s ease-in-out infinite; }
+
+@keyframes scroll-dot {
+  0% { transform: translateY(0); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translateY(14px); opacity: 0; }
+}
+.scroll-dot { animation: scroll-dot 1.8s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
