@@ -7,12 +7,11 @@
 export const site = {
   name: "Anshuman Kumar",
   initials: "AK",
-  title: "Anshuman Kumar · Student researcher, AI developer and founder",
+  title: "Anshuman Kumar · Medicine, Research & Engineering",
   description:
     "Anshuman Kumar is a student at Bellarmine College Preparatory exploring the intersection of medicine, artificial intelligence and engineering.",
-  tagline: "Exploring the intersection of medicine, intelligence, and technology.",
-  intro:
-    "Building technology, exploring scientific questions, and working toward a future where innovation can transform healthcare.",
+  tagline: "Medicine. Engineering. Research.",
+  intro: "Exploring how technology can improve healthcare and solve meaningful scientific problems.",
   location: "San Jose, California",
   school: "Bellarmine College Preparatory",
   /** Public URL once deployed, e.g. "https://a6nkay-source.github.io/a6nkay-source". */

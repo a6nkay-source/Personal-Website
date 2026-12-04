@@ -1,27 +1,27 @@
-import { About } from "@/components/About";
-import { Finale } from "@/components/Finale";
-import { Hero } from "@/components/Hero";
-import { Interests } from "@/components/Interests";
-import LabBackground from "@/components/lab/LabBackground";
-import { Nav } from "@/components/Nav";
-import { Stations } from "@/components/Stations";
-import { Timeline } from "@/components/Timeline";
-import { Workstations } from "@/components/Workstations";
+import { About, Experience } from "@/components/hospital/About";
+import { Contact } from "@/components/hospital/Contact";
+import { Corridor } from "@/components/hospital/Corridor";
+import { DepartmentScene } from "@/components/hospital/DepartmentScene";
+import { IcuScene } from "@/components/hospital/IcuScene";
+import { Nav } from "@/components/hospital/Nav";
+import { WalkScene } from "@/components/hospital/WalkScene";
+import { departments } from "@/content/departments";
 
 export default function Home() {
   return (
     <>
-      <LabBackground />
       <Nav />
       <main id="main">
-        <Hero />
-        <Stations />
-        <Workstations />
+        <Corridor />
+        <WalkScene />
+        <IcuScene />
+        {departments.map((d) => (
+          <DepartmentScene key={d.id} dept={d} />
+        ))}
         <About />
-        <Interests />
-        <Timeline />
-        <Finale />
+        <Experience />
       </main>
+      <Contact />
     </>
   );
 }
