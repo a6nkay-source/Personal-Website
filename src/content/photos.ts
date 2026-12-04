@@ -1,6 +1,8 @@
 /**
- * Scene photography. All photos are from Unsplash under the Unsplash License
- * (free for commercial use, no attribution required); credited in the footer anyway.
+ * Scene photography, credited in the footer. Most photos are from Unsplash under the
+ * Unsplash License (free for commercial use, no attribution required). The two da Vinci
+ * photos are from Wikimedia Commons: one public domain (U.S. Navy), one CC BY-SA 4.0,
+ * which requires the credit and licence link shown in the footer.
  * `focus` is the point (0–1) the camera pushes toward.
  */
 export type ScenePhoto = {
@@ -11,6 +13,9 @@ export type ScenePhoto = {
   credit: string;
   href: string;
   focus: [number, number];
+  /** Where the photo is from and under what licence. */
+  source: "unsplash" | "commons";
+  license: { name: string; href?: string };
 };
 
 const p = (
@@ -21,10 +26,41 @@ const p = (
   credit: string,
   id: string,
   focus: [number, number] = [0.5, 0.5],
-): ScenePhoto => ({ src: `/images/hospital/${file}`, alt, width, height, credit, href: `https://unsplash.com/photos/${id}`, focus });
+): ScenePhoto => ({
+  src: `/images/hospital/${file}`,
+  alt,
+  width,
+  height,
+  credit,
+  href: `https://unsplash.com/photos/${id}`,
+  focus,
+  source: "unsplash",
+  license: { name: "Unsplash License", href: "https://unsplash.com/license" },
+});
 
 export const photos = {
-  corridor: p("corridor.jpg", "A hospital corridor in afternoon daylight", 2200, 1720, "chris wang", "_f7aNucnTuU", [0.52, 0.42]),
+  daVinciArms: {
+    src: "/images/hospital/da-vinci-arms.jpg",
+    alt: "A da Vinci surgical robot, its arms in sterile drapes, positioned over a draped patient under operating lights",
+    width: 2400,
+    height: 1600,
+    credit: "Hospitalhoms",
+    href: "https://commons.wikimedia.org/wiki/File:Quir%C3%B3fano_rob%C3%B3tico.jpg",
+    focus: [0.5, 0.62],
+    source: "commons",
+    license: { name: "CC BY-SA 4.0", href: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  },
+  daVinciConsole: {
+    src: "/images/hospital/da-vinci-console.jpg",
+    alt: "A surgeon operating a da Vinci Xi from the surgeon console during a robot-assisted procedure",
+    width: 2400,
+    height: 1714,
+    credit: "U.S. Navy Medicine",
+    href: "https://commons.wikimedia.org/wiki/File:Surgeon_performing_robot-assisted_surgery.jpg",
+    focus: [0.3, 0.5],
+    source: "commons",
+    license: { name: "Public domain" },
+  },
   icuRoom: p("icu-room.jpg", "An empty intensive care room with a ceiling-mounted patient monitor", 1462, 2200, "National Cancer Institute", "w7Pby5bDKW4", [0.672, 0.312]),
   imagingSuite: p("imaging-suite.jpg", "An imaging suite with a scanner and patient table", 2200, 1650, "David Trinks", "U9IriDpTcg4", [0.5, 0.55]),
   imagingWorkstation: p("imaging-workstation.jpg", "A reading workstation with two imaging monitors", 2200, 1466, "Accuray", "6pQPFuD7nJY", [0.42, 0.4]),
@@ -33,9 +69,9 @@ export const photos = {
   electronicsBench: p("electronics-bench.jpg", "An oscilloscope and bench power supply", 1237, 2200, "Alex Cioaba", "JJIRxQSN8DA", [0.5, 0.35]),
   hearingAid: p("hearing-aid.jpg", "A behind-the-ear hearing aid", 2200, 1333, "Mark Paton", "QpOxts03rps", [0.5, 0.5]),
   researchOffice: p("research-office.jpg", "A quiet research office with a desk in daylight", 2200, 1466, "Point3D Commercial Imaging Ltd.", "wRBotCP7UxU", [0.5, 0.5]),
-} as const;
+} satisfies Record<string, ScenePhoto>;
 
-export const photoCredits = Object.values(photos);
+export const photoCredits: ScenePhoto[] = Object.values(photos);
 
 /** Pexels video under the Pexels License (free to use, no attribution required); credited anyway. */
 export const walkVideo = {

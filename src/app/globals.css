@@ -97,3 +97,9 @@ body {
     transition-duration: 0.001ms !important;
   }
 }
+
+/* Opening surgery film: shown only while <html data-intro="playing"> (set before paint) */
+html[data-intro="playing"] { overflow: hidden; }
+.intro { display: none; }
+html[data-intro="playing"] .intro,
+.intro[data-phase="leaving"] { display: block; }

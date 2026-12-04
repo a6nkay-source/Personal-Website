@@ -1,6 +1,6 @@
 # Anshuman Kumar — Medicine, Research & Engineering
 
-A scroll-driven walk through a hospital in daylight: corridor → a doctor walking to the ICU (real footage, scrubbed by scroll) → ICU viewing window → medical imaging → surgical technology lab → biomedical engineering lab → research office. Each project sits on a desk monitor in the department it belongs to.
+Opens with a short self-playing film on a da Vinci robot-assisted surgery (arms over the table → surgeon at the console) that ends on an **Enter website** button. The site itself is a scroll-driven walk through a hospital in daylight: the name screen → a doctor walking to the ICU (real footage, scrubbed by scroll) → ICU viewing window → medical imaging → surgical technology lab → biomedical engineering lab → research office. Each project sits on a desk monitor in the department it belongs to.
 
 ## Run locally
 
@@ -21,7 +21,8 @@ Production build: `npm run build && npm start`.
 | Which project sits in which department | `src/content/departments.ts` |
 | Scene photos, credits and camera focus points | `src/content/photos.ts` |
 | About, interests, experience, recognition | `src/content/profile.ts` |
-| Opening corridor | `src/components/hospital/Corridor.tsx` |
+| Opening film and Enter button | `src/components/hospital/Intro.tsx` (plays once per browser tab; `introState.ts`, `introBoot.ts`) |
+| Name screen (UCSC hackathon badge) | `src/components/hospital/Hero.tsx` |
 | Doctor walking (scroll-scrubbed video) | `src/components/hospital/WalkScene.tsx` |
 | ICU scene (doctor at the glass → simulated monitor) | `src/components/hospital/IcuScene.tsx` |
 | Simulated bedside monitor (canvas) | `src/components/hospital/PatientMonitor.tsx` |
@@ -29,7 +30,8 @@ Production build: `npm run build && npm start`.
 
 ## Images
 
-- Scene photos in `public/images/hospital/` are from Unsplash under the Unsplash License; photographers are credited in the footer.
+- Most scene photos in `public/images/hospital/` are from Unsplash under the Unsplash License; photographers are credited in the footer.
+- The two da Vinci photos are from Wikimedia Commons: `da-vinci-arms.jpg` by Hospitalhoms (CC BY-SA 4.0, credit and licence link required, shown in the hero and footer) and `da-vinci-console.jpg` by U.S. Navy Medicine (public domain). da Vinci is a trademark of Intuitive Surgical; the site is not affiliated with Intuitive.
 - `public/video/doctor-walk-*.mp4` is a Pexels clip by Pavel Danilyuk (Pexels License), re-encoded with a keyframe every 6 frames so scroll scrubbing stays smooth. 720p for desktop, 540p for phones.
 - `doctor-at-glass.png` is the same doctor lifted out of one frame of that clip with macOS on-device subject masking, so the doctor who walks is the one standing at the ICU window.
 - Project screenshots are in `public/images/projects/`.
@@ -41,6 +43,8 @@ Production build: `npm run build && npm start`.
 - USCAPES.ai: tech stack, images and milestones in `src/content/projects.ts` (`pending`).
 
 ## Notes
+
+- The intro plays once per browser tab. To see it again, open the site in a new tab, or run `sessionStorage.clear()` in the console and reload. Links straight to a section (`/#about`) and project pages skip it; Skip intro and Escape leave at any time.
 
 - The bedside monitor is generated in code and labelled as simulated. No real patient data appears anywhere.
 - Visitors who prefer reduced motion get crossfades without camera push-ins.

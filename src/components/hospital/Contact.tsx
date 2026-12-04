@@ -19,6 +19,9 @@ function LinkedinIcon() {
   );
 }
 
+const unsplash = photoCredits.filter((c) => c.source === "unsplash");
+const commons = photoCredits.filter((c) => c.source === "commons");
+
 export function Contact() {
   const links = [
     { href: site.links.github, label: "GitHub", sub: "a6nkay-source", icon: <GithubIcon /> },
@@ -91,19 +94,36 @@ export function Contact() {
           </div>
           <p className="leading-relaxed">
             Photography from Unsplash (Unsplash License):{" "}
-            {photoCredits.map((c, k) => (
+            {unsplash.map((c, k) => (
               <span key={c.src}>
                 <a href={c.href} target="_blank" rel="noopener noreferrer" className="text-white/75 underline-offset-4 hover:text-white hover:underline">
                   {c.credit}
                 </a>
-                {k < photoCredits.length - 1 ? ", " : "."}
+                {k < unsplash.length - 1 ? ", " : "."}
+              </span>
+            ))}{" "}
+            da Vinci photos from Wikimedia Commons:{" "}
+            {commons.map((c, k) => (
+              <span key={c.src}>
+                <a href={c.href} target="_blank" rel="noopener noreferrer" className="text-white/75 underline-offset-4 hover:text-white hover:underline">
+                  {c.credit}
+                </a>{" "}
+                (
+                {c.license.href ? (
+                  <a href={c.license.href} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:text-white hover:underline">
+                    {c.license.name}
+                  </a>
+                ) : (
+                  c.license.name
+                )}
+                ){k < commons.length - 1 ? ", " : "."}
               </span>
             ))}{" "}
             Walking footage from Pexels (Pexels License):{" "}
             <a href={walkVideo.href} target="_blank" rel="noopener noreferrer" className="text-white/75 underline-offset-4 hover:text-white hover:underline">
               {walkVideo.credit}
             </a>
-            .
+            . da Vinci is a trademark of Intuitive Surgical; this site is not affiliated with Intuitive.
           </p>
         </div>
       </div>
