@@ -7,12 +7,13 @@ import { useScene } from "./PhotoLayer";
 
 /**
  * The walk to the ICU. Real footage of a doctor walking down a hospital corridor,
- * with the camera following from behind. Scrolling scrubs the clip, so the doctor
- * walks as the visitor scrolls (it was re-encoded with a keyframe every 6 frames
- * so seeking stays smooth). Under reduced motion the first frame stays still.
+ * with the camera following from behind. The page's timeline drives the playhead,
+ * so the doctor walks the corridor when the page opens (the clip was re-encoded with
+ * a keyframe every 6 frames so seeking stays smooth). Under reduced motion the
+ * first frame stays still.
  */
 export function WalkScene() {
-  const { ref, progress: p, reduce } = useScene();
+  const { ref, progress: p, reduce } = useScene({ duration: 11, to: 0.87 });
   const video = useRef<HTMLVideoElement>(null);
   const target = useRef(0);
 
@@ -52,12 +53,12 @@ export function WalkScene() {
 
   const videoScale = useTransform(p, [0, 1], [1, reduce ? 1 : 1.06]);
   const doorOpacity = useTransform(p, [0.88, 1], [0, 1]);
-  const cap = useTransform(p, [0.04, 0.12, 0.6, 0.72], [0, 1, 1, 0]);
+  const cap = useTransform(p, [0.03, 0.1], [0, 1]);
   const capY = useTransform(cap, [0, 1], [14, 0]);
 
   return (
-    <section ref={ref} id="walk" aria-labelledby="walk-title" className="relative h-[300svh] bg-ink">
-      <div className="sticky top-0 h-svh overflow-hidden">
+    <section ref={ref} id="walk" aria-labelledby="walk-title" className="relative h-svh bg-ink">
+      <div className="relative h-full overflow-hidden">
         <motion.video
           ref={video}
           muted
@@ -77,7 +78,7 @@ export function WalkScene() {
 
         <motion.div
           style={{ opacity: cap, y: capY }}
-          className="pointer-events-none absolute bottom-6 left-4 right-4 max-w-md rounded-2xl bg-black/50 p-5 text-white backdrop-blur-md sm:bottom-10 sm:left-10 sm:right-auto sm:p-6"
+          className="pointer-events-none absolute bottom-24 left-4 right-4 max-w-md rounded-2xl bg-black/50 p-5 text-white backdrop-blur-md sm:bottom-10 sm:left-10 sm:right-auto sm:p-6"
         >
           <p className="label text-white/65">Toward intensive care</p>
           <h2 id="walk-title" className="mt-2 text-[clamp(22px,2.4vw,30px)] font-semibold leading-tight tracking-[-0.02em]">

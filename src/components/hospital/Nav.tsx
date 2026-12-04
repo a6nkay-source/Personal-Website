@@ -2,8 +2,9 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Menu, X } from "lucide-react";
+import { useBookPage } from "@/components/book/bookStore";
 
 const links = [
   { href: "/#icu", label: "ICU" },
@@ -18,17 +19,13 @@ const links = [
 ];
 
 export function Nav({ home = true }: { home?: boolean }) {
-  const [scrolled, setScrolled] = useState(!home);
-  const [open, setOpen] = useState(false);
+  const page = useBookPage();
+  // The menu belongs to the page it was opened on, so a page turn closes it.
+  const [openOn, setOpenOn] = useState<number | null>(null);
+  const open = openOn === page;
+  const setOpen = (next: boolean | ((v: boolean) => boolean)) => setOpenOn((typeof next === "function" ? next(open) : next) ? page : null);
 
-  useEffect(() => {
-    if (!home) return;
-    const on = () => setScrolled(window.scrollY > 40);
-    window.addEventListener("scroll", on, { passive: true });
-    return () => window.removeEventListener("scroll", on);
-  }, [home]);
-
-  const solid = scrolled || open;
+  const solid = !home || page > 0 || open;
 
   return (
     <header

@@ -28,7 +28,7 @@ function Caption({
   return (
     <motion.div
       style={{ opacity, y }}
-      className={`pointer-events-none absolute bottom-6 left-4 right-4 max-w-md rounded-2xl p-5 backdrop-blur-md sm:bottom-10 sm:left-10 sm:right-auto sm:p-6 ${
+      className={`pointer-events-none absolute bottom-24 left-4 right-4 max-w-md rounded-2xl p-5 backdrop-blur-md sm:bottom-10 sm:left-10 sm:right-auto sm:p-6 ${
         tone === "light" ? "bg-shell/88 text-ink shadow-[0_20px_50px_-25px_rgba(0,0,0,0.45)]" : "bg-black/55 text-white"
       }`}
     >
@@ -45,7 +45,7 @@ function Caption({
  * in on the bedside monitor, which becomes a live simulated monitor drawn in code.
  */
 export function IcuScene() {
-  const { ref, progress: p, reduce } = useScene();
+  const { ref, progress: p, reduce } = useScene({ duration: 20 });
   const [mx, my] = photos.icuRoom.focus;
 
   // 1. The doctor steps up to the glass (arriving from the walk)
@@ -79,11 +79,11 @@ export function IcuScene() {
   const origin = `calc(50% + ${mx - 0.5} * var(--ow)) calc(var(--cy) + ${my - 0.5} * var(--oh))`;
 
   return (
-    <section ref={ref} id="icu" aria-labelledby="icu-title" className="relative h-[540svh] bg-[#e6dfd1]">
+    <section ref={ref} id="icu" aria-labelledby="icu-title" className="relative h-svh bg-[#e6dfd1]">
       <h2 id="icu-title" className="sr-only">
         ICU viewing area
       </h2>
-      <div className="sticky top-0 h-svh overflow-hidden" style={vars}>
+      <div className="relative h-full overflow-hidden" style={vars}>
         {/* The corridor wall and the ICU viewing window */}
         <motion.div aria-hidden className="absolute inset-0 will-change-transform" style={{ scale: viewScale, opacity: sceneIn, transformOrigin: origin }}>
           {/* Wall: warm paint, light falling from the corridor ceiling */}

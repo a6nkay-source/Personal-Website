@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
-import { useRef } from "react";
+import { animate, motion, useMotionValue, useReducedMotion, useTransform, type MotionValue } from "framer-motion";
+import { createContext, useContext, useEffect, useRef } from "react";
 import type { ScenePhoto } from "@/content/photos";
 
 /**
@@ -48,16 +48,32 @@ export function PhotoLayer({
   );
 }
 
+/** Whether the book page a scene sits on is the open one. Outside the book, always open. */
+export const PageContext = createContext({ active: true });
+
 /**
- * Scroll progress (0 → 1) through a tall section whose content is pinned with
- * `position: sticky`. Returns the section ref, progress, and a helper that maps
- * progress to a push-in scale (flat when the visitor prefers reduced motion).
+ * Progress (0 → 1) through a scene's timeline. Each scene fills one page of the book,
+ * and its timeline plays by itself, over `duration` seconds up to `to`, when its page
+ * opens. Under reduced motion it jumps straight to the end state.
  */
-export function useScene() {
+export function useScene({ duration = 8, to = 1, delay = 0.25 }: { duration?: number; to?: number; delay?: number } = {}) {
   const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const reduce = useReducedMotion() ?? false;
-  return { ref, progress: scrollYProgress, reduce };
+  const progress = useMotionValue(0);
+  const { active } = useContext(PageContext);
+
+  useEffect(() => {
+    if (!active) return;
+    if (reduce) {
+      progress.set(to);
+      return;
+    }
+    progress.set(0);
+    const run = animate(progress, to, { duration, delay, ease: "linear" });
+    return () => run.stop();
+  }, [active, reduce, progress, duration, to, delay]);
+
+  return { ref, progress, reduce };
 }
 
 /** A push-in: maps progress range to scale range, or holds still under reduced motion. */

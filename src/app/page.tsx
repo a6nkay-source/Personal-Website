@@ -1,12 +1,6 @@
-import { About, Experience } from "@/components/hospital/About";
-import { Contact } from "@/components/hospital/Contact";
-import { Hero } from "@/components/hospital/Hero";
-import { DepartmentScene } from "@/components/hospital/DepartmentScene";
+import { Book } from "@/components/book/Book";
 import { Intro } from "@/components/hospital/Intro";
-import { IcuScene } from "@/components/hospital/IcuScene";
 import { Nav } from "@/components/hospital/Nav";
-import { WalkScene } from "@/components/hospital/WalkScene";
-import { departments } from "@/content/departments";
 
 export default function Home() {
   return (
@@ -14,16 +8,8 @@ export default function Home() {
       <Intro />
       <Nav />
       <main id="main">
-        <Hero />
-        <WalkScene />
-        <IcuScene />
-        {departments.map((d) => (
-          <DepartmentScene key={d.id} dept={d} />
-        ))}
-        <About />
-        <Experience />
+        <Book />
       </main>
-      <Contact />
     </>
   );
 }

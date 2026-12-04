@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { motion, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 import { ArrowRight, Trophy } from "lucide-react";
 import { photos } from "@/content/photos";
 import { site } from "@/content/site";
@@ -17,30 +17,23 @@ const rise = (delay: number) => ({
 });
 
 /**
- * The site's first screen: the name, over the surgeon at the da Vinci console
- * where the opening film left off. Scrolling pushes in, then hands over to the
- * walk down the corridor.
+ * The book's cover: the name, over the surgeon at the da Vinci console where the
+ * opening film left off. The photo pushes in slowly while the cover is open.
  */
 export function Hero() {
-  const { ref, progress: p, reduce } = useScene();
+  const { ref, progress: p, reduce } = useScene({ duration: 24, delay: 0 });
   const ready = useIntroDone();
   const state = ready ? "show" : "hidden";
-  const consoleScale = usePush(p, [0, 1], [1.02, 1.2], reduce);
-
-  const textY = useTransform(p, [0, 0.7], [0, reduce ? 0 : -60]);
-  const textOpacity = useTransform(p, [0, 0.4, 0.7], [1, 1, 0]);
-  const dim = useTransform(p, [0.7, 1], [0, 1]);
+  const consoleScale = usePush(p, [0, 1], [1.02, 1.14], reduce);
 
   return (
-    <section ref={ref} id="top" aria-labelledby="hero-title" className="relative h-[200svh]">
-      <div className="sticky top-0 h-svh overflow-hidden bg-ink">
+    <section ref={ref} id="top" aria-labelledby="hero-title" className="relative h-svh">
+      <div className="relative h-full overflow-hidden bg-ink">
         <PhotoLayer photo={photos.daVinciConsole} scale={consoleScale} priority />
         {/* Grade: keep the operating-room light, lift the shadows for type */}
         <div aria-hidden className="absolute inset-0 bg-[linear-gradient(90deg,rgba(14,20,28,0.78)_0%,rgba(14,20,28,0.45)_40%,rgba(14,20,28,0)_68%)]" />
         <div aria-hidden className="absolute inset-x-0 bottom-0 h-3/4 bg-[linear-gradient(to_top,rgba(14,20,28,0.85)_0%,rgba(14,20,28,0.5)_45%,transparent)] sm:h-1/3 sm:bg-[linear-gradient(to_top,rgba(14,20,28,0.55),transparent)]" />
-        <motion.div aria-hidden className="absolute inset-0 bg-ink" style={{ opacity: dim }} />
-
-        <motion.div style={{ y: textY, opacity: textOpacity }} className="relative flex h-full items-end pb-[12svh] sm:items-center sm:pb-0">
+        <div className="relative flex h-full items-end pb-[12svh] sm:items-center sm:pb-0">
           {/* Keyed on `ready` so the entrance mounts fresh once the film ends; flipping the
               variant during hydration (a returning visitor) would leave it stuck hidden. */}
           <div key={ready ? "in" : "wait"} className="mx-auto w-full max-w-7xl px-6 sm:px-10">
@@ -114,15 +107,7 @@ export function Hero() {
               </a>
             </motion.div>
           </div>
-        </motion.div>
-
-
-        <motion.div style={{ opacity: textOpacity }} className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 sm:flex">
-          <span className="label text-[10px] text-white/60">Scroll</span>
-          <span className="relative h-8 w-px overflow-hidden bg-white/20">
-            <span className="scroll-cue absolute left-0 top-0 h-3 w-px bg-white" />
-          </span>
-        </motion.div>
+        </div>
         <p className="absolute bottom-2 right-3 text-[10px] text-white/45">
           <span className="hidden sm:inline">da Vinci surgical system · photos: </span>Hospitalhoms (CC BY-SA 4.0), U.S. Navy Medicine
         </p>

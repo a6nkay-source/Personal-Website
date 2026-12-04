@@ -5,7 +5,6 @@ import type { Department } from "@/content/departments";
 import type { ScenePhoto } from "@/content/photos";
 import { projects } from "@/content/projects";
 import { PhotoLayer, usePush, useScene } from "./PhotoLayer";
-import { Workstation } from "./Workstation";
 
 /** One photo in the establishing sequence: fades in over the previous one and pushes in. */
 function Shot({ photo, k, n, p, reduce }: { photo: ScenePhoto; k: number; n: number; p: MotionValue<number>; reduce: boolean }) {
@@ -17,18 +16,22 @@ function Shot({ photo, k, n, p, reduce }: { photo: ScenePhoto; k: number; n: num
   return <PhotoLayer photo={photo} scale={scale} opacity={opacity} />;
 }
 
+/**
+ * A department's opening page: the establishing photos push in, the wall sign and the
+ * intro come up. Its projects follow on their own pages.
+ */
 export function DepartmentScene({ dept }: { dept: Department }) {
-  const { ref, progress, reduce } = useScene();
   const n = dept.photos.length;
+  const { ref, progress, reduce } = useScene({ duration: 5 + 4 * n, to: 0.78 });
   const textOpacity = useTransform(progress, [0, 0.12, 0.8, 0.96], [0, 1, 1, 0]);
   const textY = useTransform(progress, [0, 0.12], [20, 0]);
   const fade = useTransform(progress, [0.8, 0.95], [0, 1]);
   const list = dept.projects.map((s) => projects.find((p) => p.slug === s)!).filter(Boolean);
 
   return (
-    <section id={dept.id} aria-labelledby={`${dept.id}-title`} className="relative bg-paper">
-      <div ref={ref} style={{ height: `${110 + 70 * n}svh` }} className="relative">
-        <div className="sticky top-0 -mb-px h-[calc(100svh+1px)] overflow-hidden bg-paper">
+    <section aria-labelledby={`${dept.id}-title`} className="relative h-svh bg-paper">
+      <div ref={ref} className="relative h-full">
+        <div className="relative h-full overflow-hidden bg-paper">
           {dept.photos.map((ph, k) => (
             <Shot key={ph.src} photo={ph} k={k} n={n} p={progress} reduce={reduce} />
           ))}
@@ -48,22 +51,20 @@ export function DepartmentScene({ dept }: { dept: Department }) {
             </div>
           </motion.div>
 
-          <motion.p
+          <motion.div
             style={{ opacity: textOpacity, y: textY }}
-            className="absolute bottom-8 left-4 right-4 max-w-xl rounded-2xl bg-shell/90 p-5 text-[15.5px] leading-relaxed text-slate shadow-[0_20px_50px_-25px_rgba(0,0,0,0.5)] backdrop-blur-md sm:bottom-12 sm:left-10 sm:right-auto sm:p-6 sm:text-[16.5px]"
+            className="absolute bottom-24 left-4 right-4 max-w-xl rounded-2xl bg-shell/90 p-5 text-[15.5px] leading-relaxed text-slate shadow-[0_20px_50px_-25px_rgba(0,0,0,0.5)] backdrop-blur-md sm:bottom-12 sm:left-10 sm:right-auto sm:p-6 sm:text-[16.5px]"
           >
-            {dept.intro}
-          </motion.p>
+            <p>{dept.intro}</p>
+            <p className="mt-3 border-t border-line pt-3 text-[13px] text-muted">
+              {list.length === 1 ? "On the next page" : `On the next ${list.length} pages`}: {list.map((p) => p.name).join(" · ")}
+            </p>
+          </motion.div>
 
           <motion.div aria-hidden className="absolute -inset-px bg-paper" style={{ opacity: fade }} />
         </div>
       </div>
 
-      <div className="relative mx-auto max-w-7xl space-y-28 px-5 pb-32 pt-4 sm:px-10 sm:pb-40">
-        {list.map((p, k) => (
-          <Workstation key={p.slug} project={p} flip={k % 2 === 1} />
-        ))}
-      </div>
     </section>
   );
 }
