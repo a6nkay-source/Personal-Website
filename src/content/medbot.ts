@@ -64,7 +64,7 @@ const PROJECT_WORDS: Record<string, string> = {
   anchor: "study studying student students wellness tutor focus homework learning",
   questar: "ar augmented reality trivia scavenger hunt webxr connor",
   ride2rider: "carpool carpooling ride rides family families parent parents connor map",
-  "neon-escape": "game games pygame maze arcade python",
+  "neon-escape": "pygame maze arcade python",
 };
 
 const list = (items: string[]) =>
@@ -275,6 +275,19 @@ const topics: Entry[] = [
     reply: () => {
       const v = teamWork("Viraj");
       return { text: `With Viraj Rungta: ${list(v.map((p) => p.name))}.`, links: v.map(projectLink) };
+    },
+  },
+  {
+    id: "games",
+    ask: "What games has he made?",
+    keys: ["game", "games", "gaming", "play", "playable", "videogame"],
+    reply: () => {
+      const room = departments.find((d) => d.id === "games")!;
+      const games = room.projects.map((s) => projects.find((p) => p.slug === s)!);
+      return {
+        text: `${list(games.map((p) => `${p.name} (${p.tagline.charAt(0).toLowerCase() + p.tagline.slice(1).replace(/\.$/, "")})`))}. You'll find them in ${room.number} · ${room.title}.`,
+        links: [...games.map(projectLink), { label: room.title, href: `/#${room.id}` }],
+      };
     },
   },
   {

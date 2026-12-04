@@ -50,16 +50,26 @@ export const departments: Department[] = [
     photos: [photos.researchOffice],
     intro:
       "Where results get checked. Most of my research ends up asking the same question: does this still hold on the next patient cohort, the next river, the next dataset? I'd rather report an honest result than an impressive one.",
-    projects: ["parkinsons-voice-ai", "freezeguard", "biopathway-mapper", "hydrosense", "drive-mumbai"],
+    projects: ["parkinsons-voice-ai", "freezeguard", "biopathway-mapper", "hydrosense"],
   },
   {
     id: "innovation",
     number: "07",
     title: "Innovation Center",
-    wing: "Apps · Games · Built with friends",
+    wing: "Apps · Built with friends",
     photos: [photos.innovationOffice],
     intro:
-      "Not everything here is medical. These are apps and games built for competitions, for fun and with friends: some on my own, several with Connor Sawaya.",
-    projects: ["stockpilot", "stockquest", "ai-stock-research-lab", "dynasty-ai", "anchor", "questar", "ride2rider", "neon-escape"],
+      "Not everything here is medical. These are apps built for competitions, for fun and with friends: some on my own, several with Connor Sawaya.",
+    projects: ["stockpilot", "stockquest", "ai-stock-research-lab", "dynasty-ai", "anchor", "questar", "ride2rider"],
+  },
+  {
+    id: "games",
+    number: "08",
+    title: "Game Room",
+    wing: "Games · 3D · Pathfinding",
+    photos: [photos.gameRoom],
+    intro:
+      "Where I build games for the fun of it: an open-world drive through real Mumbai streets, and a neon maze where enemies hunt you with A* pathfinding.",
+    projects: ["drive-mumbai", "neon-escape"],
   },
 ];

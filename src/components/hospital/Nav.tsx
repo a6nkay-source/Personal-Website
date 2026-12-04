@@ -12,6 +12,7 @@ const links = [
   { href: "/#engineering", label: "Engineering" },
   { href: "/#research", label: "Research" },
   { href: "/#innovation", label: "Innovation" },
+  { href: "/#games", label: "Games" },
   { href: "/#about", label: "About" },
   { href: "/#contact", label: "Contact" },
 ];

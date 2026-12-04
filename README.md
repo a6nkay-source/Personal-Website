@@ -1,6 +1,6 @@
 # Anshuman Kumar — Medicine, Research & Engineering
 
-Opens with a short self-playing film on a da Vinci robot-assisted surgery (arms over the table → surgeon at the console) that ends on an **Enter website** button. The site itself is a scroll-driven walk through a hospital in daylight: the name screen → a doctor walking to the ICU (real footage, scrubbed by scroll) → ICU viewing window → medical imaging → surgical technology lab → biomedical engineering lab → research office → innovation center (apps and games, several built with Connor Sawaya). Each project sits on a desk monitor in the department it belongs to.
+Opens with a short self-playing film on a da Vinci robot-assisted surgery (arms over the table → surgeon at the console) that ends on an **Enter website** button. The site itself is a scroll-driven walk through a hospital in daylight: the name screen → a doctor walking to the ICU (real footage, scrubbed by scroll) → ICU viewing window → medical imaging → surgical technology lab → biomedical engineering lab → research office → innovation center (apps, several built with Connor Sawaya) → game room (Drive Mumbai, Neon Escape). Each project sits on a desk monitor in the department it belongs to.
 
 ## Run locally
 

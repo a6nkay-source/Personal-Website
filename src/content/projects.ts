@@ -122,8 +122,8 @@ export const projects: Project[] = [
   {
     slug: "drive-mumbai",
     name: "Drive Mumbai",
-    category: "Simulation · 3D",
-    tagline: "An open-world driving simulation on real Mumbai streets.",
+    category: "Game · 3D",
+    tagline: "An open-world driving game on real Mumbai streets.",
     summary:
       "Colaba to Bandra rebuilt in 3D from OpenStreetMap, with a voice-controlled autopilot that understands English, Hinglish, Hindi and Marathi.",
     problem:
